@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Rating } from "../components";
-import useTitle from "../hooks/useTitle";
 import { useCart, useProduct } from "../context";
+
+import useTitle from "../hooks/useTitle";
 
 export default function ProductDetail() {
   const { id } = useParams();
