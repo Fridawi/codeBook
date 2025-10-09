@@ -40,8 +40,8 @@ export default function Login() {
 
   const handleLoginGuest = async () => {
     try {
-      email.current.value = "guest@example.com";
-      password.current.value = "guest123";
+      email.current.value = process.env.REACT_APP_GUEST_LOGIN;
+      password.current.value = process.env.REACT_APP_GUEST_PASSWORD;
 
       const authDetail = {
         email: email.current.value,
