@@ -38,6 +38,31 @@ export default function Login() {
     event.target.reset();
   };
 
+  const handleLoginGuest = async () => {
+    try {
+      email.current.value = "guest@example.com";
+      password.current.value = "guest123";
+
+      const authDetail = {
+        email: email.current.value,
+        password: password.current.value,
+      };
+
+      const data = await loginUser(authDetail);
+
+      if (data.token && data.user) {
+        login(data.user, data.token);
+        navigate("/products");
+      } else {
+        toast.error("Login failed");
+      }
+    } catch (error) {
+      toast.error("Login failed, Email or Password is incorrect, Try again", {
+        position: "bottom-center",
+      });
+    }
+  };
+
   return (
     <main>
       <section>
@@ -85,7 +110,10 @@ export default function Login() {
           Log In
         </button>
       </form>
-      <button className="mt-3 cursor-pointer text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-3 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+      <button
+        className="mt-3 cursor-pointer text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-3 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+        onClick={handleLoginGuest}
+      >
         Login As Guest
       </button>
     </main>
