@@ -1,11 +1,25 @@
+import { useEffect, useRef } from "react";
 import { useFilter } from "../../context";
 
 export default function FilterBar({ setShow }) {
   const { state, dispatch } = useFilter();
+  const drawerRef = useRef();
 
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (drawerRef.current && !drawerRef.current.contains(event.target)) {
+        setShow(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [setShow]);
   return (
     <section className="filter">
       <div
+        ref={drawerRef}
         id="drawer-disable-body-scrolling"
         className={`fixed z-40 h-screen p-5 overflow-y-auto bg-white w-72 dark:bg-gray-800 dark:border-gray-700 transition-transform left-0 top-0 transform-none`}
         tabIndex="-1"

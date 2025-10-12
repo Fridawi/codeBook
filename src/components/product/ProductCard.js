@@ -19,7 +19,7 @@ export default function ProductCard({ product }) {
           alt={product.name}
         />
       </Link>
-      <div className="p-5">
+      <div className="p-5 flex flex-col justify-between min-h-[350px]">
         <Link to={`/products/${product.id}`}>
           <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
             {product.name}
