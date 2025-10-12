@@ -50,7 +50,7 @@ function Header() {
             {darkMode ? (
               <svg
                 onClick={() => setDarkMode((prev) => !prev)}
-                className="cursor-pointer text-xl text-yellow-400 mr-4"
+                className="cursor-pointer text-xl text-gray-700 dark:text-white mr-4"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
