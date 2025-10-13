@@ -1,14 +1,32 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Rating } from "../components";
-import { useCart, useProduct } from "../context";
+import { useCart, useProduct, useUser } from "../context";
 
 import useTitle from "../hooks/useTitle";
+import { getUserOrders } from "../services";
 
 export default function ProductDetail() {
   const { id } = useParams();
   const { selectedProduct, fetchProductById, loading } = useProduct();
   const { cartList, addItem, removeItem } = useCart();
+  const { user } = useUser();
+  const [orders, setOrders] = useState([]);
+
+  useEffect(() => {
+    async function fetchOrders() {
+      try {
+        const data = await getUserOrders();
+        setOrders(data.orders || []);
+      } catch (error) {
+        console.error("Failed to fetch orders:", error);
+      }
+    }
+
+    if (user && user.id) {
+      fetchOrders();
+    }
+  }, [user]);
 
   useEffect(() => {
     fetchProductById(id);
@@ -34,6 +52,11 @@ export default function ProductDetail() {
 
   const product = selectedProduct;
   const inCart = cartList.find((item) => item.id === product.id);
+
+  const orderedProductIds = orders.flatMap((order) =>
+    order.cartList.map((item) => item.id)
+  );
+  const inOrders = Boolean(user?.id && orderedProductIds.includes(product.id));
 
   return (
     <main>
@@ -76,7 +99,14 @@ export default function ProductDetail() {
               </span>
             </p>
             <p className="my-3">
-              {inCart ? (
+              {inOrders ? (
+                <button
+                  disabled
+                  className="inline-flex items-center py-2 px-5 text-lg font-medium text-center text-white bg-green-600 rounded-lg cursor-not-allowed"
+                >
+                  Already Purchased <i className="ml-1 bi bi-check-circle"></i>
+                </button>
+              ) : inCart ? (
                 <button
                   onClick={() => removeItem(product.id)}
                   className={`${
@@ -103,6 +133,7 @@ export default function ProductDetail() {
                 </button>
               )}
             </p>
+
             <p className="text-lg text-gray-900 dark:text-slate-200">
               {product.longDescription}
             </p>
