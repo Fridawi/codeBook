@@ -2,16 +2,18 @@ import { useEffect, useState } from "react";
 import { FilterBar, ProductCard } from "../components";
 import { useLocation } from "react-router-dom";
 import useTitle from "../hooks/useTitle";
-import { useFilter, useProduct } from "../context";
+import { useFilter, useProduct, useUser } from "../context";
+import { getUserOrders } from "../services";
 
 export default function ProductsList() {
+  const { user } = useUser();
   const { products, initialProductList } = useFilter();
   const { fetchProductList } = useProduct();
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(true);
   const search = useLocation().search;
   const searchTerm = new URLSearchParams(search).get("q");
-
+  const [orders, setOrders] = useState([]);
   useTitle(searchTerm ? `Search: ${searchTerm}` : "All eBooks");
 
   useEffect(() => {
@@ -24,6 +26,20 @@ export default function ProductsList() {
     loadProducts();
   }, [searchTerm]); // eslint-disable-line
 
+  useEffect(() => {
+    async function fetchOrders() {
+      try {
+        const data = await getUserOrders();
+        setOrders(data.orders || []);
+      } catch (error) {
+        console.error("Failed to fetch orders:", error);
+      }
+    }
+
+    if (user && user.id) {
+      fetchOrders();
+    }
+  }, [user]);
   return (
     <main>
       <section className="my-5">
@@ -64,7 +80,7 @@ export default function ProductsList() {
         ) : (
           <div className="flex flex-wrap justify-center lg:flex-row">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} orders={orders} />
             ))}
           </div>
         )}

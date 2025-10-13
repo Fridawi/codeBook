@@ -1,10 +1,18 @@
 import { Link } from "react-router-dom";
 import Rating from "./Rating";
 import { useCart } from "../../context/CartContext";
+import { useUser } from "../../context";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, orders = [] }) {
+  const { user } = useUser();
   const { cartList, addItem, removeItem } = useCart();
   const inCart = cartList.find((item) => item.id === product.id);
+
+  const orderedProductIds = orders.flatMap((order) =>
+    order.cartList.map((item) => item.id)
+  );
+  const inOrders = Boolean(user?.id && orderedProductIds.includes(product.id));
+
   return (
     <div className="m-3 max-w-sm bg-white rounded-lg border border-gray-200 shadow-md dark:bg-gray-800 dark:border-gray-700">
       <Link to={`/products/${product.id}`} className="relative">
@@ -38,20 +46,24 @@ export default function ProductCard({ product }) {
             <span>$</span>
             <span>{product.price}</span>
           </span>
-          {inCart ? (
+          {inOrders ? (
+            <button
+              disabled
+              className="inline-flex items-center py-2 px-3 text-sm font-medium text-center text-white bg-green-600 rounded-lg cursor-not-allowed"
+            >
+              Already Purchased <i className="ml-1 bi bi-check-circle"></i>
+            </button>
+          ) : inCart ? (
             <button
               onClick={() => removeItem(product.id)}
-              disabled={product.inStock ? "" : "disabled"}
-              className={`${
-                product.inStock ? "" : "cursor-not-allowed"
-              } inline-flex items-center py-2 px-3 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-800`}
+              className="inline-flex items-center py-2 px-3 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-800"
             >
               Remove Item <i className="ml-1 bi bi-trash3"></i>
             </button>
           ) : (
             <button
               onClick={() => addItem(product)}
-              disabled={product.inStock ? "" : "disabled"}
+              disabled={!product.inStock}
               title={
                 product.inStock ? "Add this item to your cart" : "Out of Stock"
               }
