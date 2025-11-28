@@ -18,6 +18,9 @@ import OrderSuccess from "./order/OrderSuccess";
 import OrderFail from "./order/OrderFail";
 import DashboardEmpty from "./dashboard/DashboardEmpty";
 import DashboardCard from "./dashboard/DashboardCard";
+import ProductCardSkeleton from "./product/ProductCardSkeleton";
+import ProductDetailSkeleton from "./product/ProductDetailSkeleton";
+import DashboardCardSkeleton from "./dashboard/DashboardCardSkeleton";
 export {
   Header,
   Footer,
@@ -39,4 +42,7 @@ export {
   OrderFail,
   DashboardEmpty,
   DashboardCard,
+  ProductCardSkeleton,
+  ProductDetailSkeleton,
+  DashboardCardSkeleton,
 };

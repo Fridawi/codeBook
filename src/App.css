@@ -1,3 +1,13 @@
+:root {
+  --skeleton-base: #e2e2e2;
+  --skeleton-highlight: #f5f5f5;
+}
+
+.dark {
+  --skeleton-base: #3b3b3b;
+  --skeleton-highlight: #525252;
+}
+
 .quote-text::before {
   content: "“";
   position: absolute;

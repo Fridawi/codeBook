@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FilterBar, ProductCard } from "../components";
+import { FilterBar, ProductCard, ProductCardSkeleton } from "../components";
 import { useLocation } from "react-router-dom";
 import useTitle from "../hooks/useTitle";
 import { useFilter, useProduct, useUser } from "../context";
@@ -70,8 +70,10 @@ export default function ProductsList() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-blue-500 border-solid"></div>
+          <div className="flex flex-wrap justify-center lg:flex-row">
+            {Array.from({ length: 9 }).map((_, index) => (
+              <ProductCardSkeleton key={index} />
+            ))}
           </div>
         ) : products.length === 0 ? (
           <div className="text-center py-20 text-lg dark:text-slate-100">

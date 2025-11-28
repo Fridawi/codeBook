@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Rating } from "../components";
+import { ProductDetailSkeleton, Rating } from "../components";
 import { useCart, useProduct, useUser } from "../context";
 
 import useTitle from "../hooks/useTitle";
@@ -35,11 +35,7 @@ export default function ProductDetail() {
   useTitle(selectedProduct?.name);
 
   if (loading) {
-    return (
-      <main className="flex justify-center items-center py-20">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-blue-500 border-solid"></div>
-      </main>
-    );
+    return <ProductDetailSkeleton />;
   }
 
   if (!selectedProduct) {

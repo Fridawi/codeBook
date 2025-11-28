@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { DashboardCard, DashboardEmpty } from "../components";
+import {
+  DashboardCard,
+  DashboardCardSkeleton,
+  DashboardEmpty,
+} from "../components";
 import { getUserOrders } from "../services";
 import useTitle from "../hooks/useTitle";
 
@@ -29,9 +33,9 @@ export default function DashbaordPage() {
       </section>
       <section>
         {loading ? (
-          <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-blue-500 border-solid"></div>
-          </div>
+          Array.from({ length: 3 }).map((_, index) => (
+            <DashboardCardSkeleton key={index} />
+          ))
         ) : orders.length > 0 ? (
           orders.map((order) => <DashboardCard key={order.id} order={order} />)
         ) : (

@@ -6,6 +6,7 @@ const UserContext = createContext();
 export function UserProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
+  const [loadingUser, setLoadingUser] = useState(true);
 
   const login = (userData, tokenValue) => {
     setUser(userData);
@@ -26,20 +27,20 @@ export function UserProvider({ children }) {
     const storedId = localStorage.getItem("cbid");
 
     if (storedToken && storedId) {
-      const tokenValue = storedToken;
-      const userId = storedId;
-
-      getUser(userId, tokenValue)
+      getUser(storedId, storedToken)
         .then((userData) => {
           setUser(userData);
-          setToken(tokenValue);
+          setToken(storedToken);
         })
-        .catch(() => logout());
+        .catch(() => logout())
+        .finally(() => setLoadingUser(false));
+    } else {
+      setLoadingUser(false);
     }
   }, []);
 
   return (
-    <UserContext.Provider value={{ user, token, login, logout }}>
+    <UserContext.Provider value={{ user, token, login, logout, loadingUser }}>
       {children}
     </UserContext.Provider>
   );
