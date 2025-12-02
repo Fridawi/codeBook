@@ -17,7 +17,7 @@ export default function DashbaordPage() {
     async function fetchOrders() {
       setLoading(true);
       const data = await getUserOrders();
-      setOrders(data.orders || []);
+      setOrders(data || []);
       setLoading(false);
     }
 

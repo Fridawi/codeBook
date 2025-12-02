@@ -23,7 +23,6 @@ export default function ProductDetailSkeleton() {
             </div>
 
             <div className="max-w-xl my-3 w-full md:w-auto">
-              {/* السعر */}
               <p className="mb-3">
                 <Skeleton width={120} height={38} />
               </p>

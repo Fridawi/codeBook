@@ -15,7 +15,7 @@ export default function FeaturedProducts() {
     async function fetchOrders() {
       try {
         const data = await getUserOrders();
-        setOrders(data.orders || []);
+        setOrders(data || []);
       } catch (error) {
         console.error("Failed to fetch orders:", error);
       }
