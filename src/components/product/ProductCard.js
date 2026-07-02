@@ -8,9 +8,12 @@ export default function ProductCard({ product, orders = [] }) {
   const { cartList, addItem, removeItem } = useCart();
   const inCart = cartList.find((item) => item.id === product.id);
 
-  const orderedProductIds = orders.flatMap((order) =>
-    order.cartList.map((item) => item.id)
-  );
+  // const orderedProductIds = orders.flatMap((order) =>
+  //   order.cartList.map((item) => item.id)
+  // );
+  const orderedProductIds = (orders && Array.isArray(orders)) 
+    ? orders.flatMap((order) => order.cartList.map((item) => item.id)) 
+    : [];
   const inOrders = Boolean(user?.id && orderedProductIds.includes(product.id));
 
   return (
